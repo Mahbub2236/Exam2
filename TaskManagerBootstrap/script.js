@@ -1,3 +1,4 @@
+// Element selectors
 const taskInput = document.getElementById("taskInput");
 const addTaskBtn = document.getElementById("addTaskBtn");
 const taskList = document.getElementById("taskList");
@@ -6,9 +7,9 @@ const alertBox = document.getElementById("alertBox");
 
 // Load tasks from localStorage
 let tasks = JSON.parse(localStorage.getItem("tasks")) || [];
-renderTasks();
+renderTasks(); // Show tasks on page load
 
-// Add Task
+// Add Task Button Click
 addTaskBtn.addEventListener("click", () => {
   const taskText = taskInput.value.trim();
 
@@ -25,9 +26,10 @@ addTaskBtn.addEventListener("click", () => {
   showAlert("Task added successfully!", "success");
 });
 
-// Render Tasks
+// Render Task List
 function renderTasks() {
   taskList.innerHTML = "";
+
   tasks.forEach((task, index) => {
     const li = document.createElement("li");
     li.className = "list-group-item d-flex justify-content-between align-items-center";
@@ -53,7 +55,7 @@ function renderTasks() {
   taskCount.innerText = tasks.length;
 }
 
-// Toggle Completed
+// Toggle Completion
 function toggleComplete(index) {
   tasks[index].completed = !tasks[index].completed;
   saveTasks();
@@ -73,7 +75,6 @@ function saveTasks() {
   localStorage.setItem("tasks", JSON.stringify(tasks));
 }
 
-// Show Alert
 function showAlert(message, type) {
   alertBox.innerHTML = `
     <div class="alert alert-${type} alert-dismissible fade show" role="alert">
